@@ -1,0 +1,64 @@
+<style>
+    .delete-form {
+        display: inline;
+        margin: 0;
+    }
+
+    .delete-form button {
+        padding: 0.75rem 1.5rem;
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .delete-form button:hover {
+        background: #c82333;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+    }
+
+    .delete-form button::before {
+        content: "🗑";
+        margin-right: 0.5rem;
+        font-size: 1rem;
+    }
+
+    /* Alternative style if button_class is passed from parent template */
+    .delete-form .btn-delete {
+        background: #dc3545;
+        color: white;
+    }
+
+    .delete-form .btn-delete:hover {
+        background: #c82333;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+    }
+
+    .delete-form .btn-delete::before {
+        content: "🗑";
+        margin-right: 0.5rem;
+        font-size: 1rem;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+        .delete-form.mobile-full button,
+        .delete-form.mobile-full .btn-delete {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<form method="post" action="{{ path('app_product_delete', {'id': product.id}) }}" onsubmit="return confirm('Are you sure you want to delete this item?');" class="delete-form">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+    <button class="{{ button_class|default('btn') }}">Delete</button>
+</form>

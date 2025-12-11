@@ -1,0 +1,56 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Order Details{% endblock %}
+
+{% block main_content %}
+    <h1>Order #{{ order.id }}</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Order Date</th>
+                <td>{{ order.orderDate ? order.orderDate|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>{{ order.status }}</td>
+            </tr>
+            <tr>
+                <th>Total Amount</th>
+                <td>₱{{ order.totalAmount }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Products in this Order</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for orderProduct in order.orderProducts %}
+                <tr>
+                    <td>{{ orderProduct.product.name }}</td>
+                    <td>{{ orderProduct.quantity }}</td>
+                    <td>₱{{ orderProduct.product.price }}</td>
+                    <td>₱{{ orderProduct.product.price * orderProduct.quantity }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center">No products in this order.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="mt-3">
+        <a href="{{ path('app_order_index') }}" class="btn btn-secondary">Back to list</a>
+        <a href="{{ path('app_order_edit', {'id': order.id}) }}" class="btn btn-primary">Edit</a>
+        {{ include('order/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

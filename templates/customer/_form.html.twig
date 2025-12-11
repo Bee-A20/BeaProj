@@ -1,0 +1,19 @@
+{{ form_start(form) }}
+
+    {{ form_row(form.name) }}
+    {{ form_row(form.address) }}
+    {{ form_row(form.email) }}
+
+    {# 👇 Custom phone field — starts with 09 and allows only numbers #}
+    {{ form_row(form.phone, {
+        attr: {
+            value: '09',
+            pattern: '[0-9]*',
+            inputmode: 'numeric',
+            placeholder: '09XXXXXXXXX'
+        }
+    }) }}
+
+    <button class="btn">{{ button_label|default('Save') }}</button>
+
+{{ form_end(form) }}

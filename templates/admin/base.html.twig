@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Reset browser default margin/padding */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 230px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #6a1b9a, #8e24aa);
+            color: white;
+            padding: 1.5rem 1rem;
+            box-shadow: 3px 0 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .sidebar .logo-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar .logo-container img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 0.5rem;
+            border-radius: 12px;
+            background: white;
+            padding: 8px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            width: 100%;
+            padding: 14px 20px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-left: 230px;
+            padding: 2rem;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="sidebar">
+    <div class="logo-container">
+        <img src="{{ asset('images/logo.png') }}" alt="Admin Logo">
+    </div>
+    <a href="{{ path('app_admin_dashboard') }}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+    <a href="{{ path('app_category_index') }}"><i class="fa-solid fa-list"></i> Categories</a>
+    <a href="{{ path('app_product_index') }}"><i class="fa-solid fa-box"></i> Products</a>
+    <a href="{{ path('app_customer_index') }}"><i class="fa-solid fa-users"></i> Customers</a>
+    <a href="{{ path('app_order_index') }}"><i class="fa-solid fa-receipt"></i> Orders</a>
+</div>
+
+<div class="main-content">
+    {% block main_content %}
+        <h1>Welcome to Admin</h1>
+        <p>This is the default main content.</p>
+    {% endblock %}
+</div>
+{% endblock %}

@@ -1,0 +1,128 @@
+<style>
+    .product-form {
+        width: 100%;
+    }
+
+    .product-form .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .product-form label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #495057;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .product-form input[type="text"],
+    .product-form input[type="number"],
+    .product-form input[type="email"],
+    .product-form input[type="tel"],
+    .product-form textarea,
+    .product-form select {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+        background-color: #fff;
+    }
+
+    .product-form input:focus,
+    .product-form textarea:focus,
+    .product-form select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .product-form textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .product-form .form-error,
+    .product-form .invalid-feedback {
+        color: #dc3545;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    .product-form .form-control.is-invalid {
+        border-color: #dc3545;
+    }
+
+    .product-form .form-control.is-invalid:focus {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+    }
+
+    .product-form .btn {
+        padding: 0.75rem 2rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        margin-top: 1rem;
+    }
+
+    .product-form .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .product-form .btn::before {
+        content: "✓";
+        margin-right: 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    .product-form .required::after {
+        content: " *";
+        color: #dc3545;
+    }
+
+    .product-form input[type="checkbox"] {
+        width: auto;
+        margin-right: 0.5rem;
+    }
+
+    .product-form .form-check {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .product-form .form-check label {
+        margin-bottom: 0;
+        font-weight: 400;
+    }
+
+    @media (max-width: 768px) {
+        .product-form input,
+        .product-form textarea,
+        .product-form select {
+            font-size: 16px; /* Prevents zoom on iOS */
+        }
+
+        .product-form .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+{{ form_start(form, {'attr': {'class': 'product-form'}}) }}
+    {{ form_widget(form) }}
+    <button class="btn">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}

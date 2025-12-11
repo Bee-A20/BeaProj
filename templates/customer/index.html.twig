@@ -1,0 +1,214 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Customer List{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+
+    <style>
+        /* Custom DataTable Styling with Purple Theme */
+        #customerTable {
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: 100% !important;
+        }
+
+        #customerTable thead th {
+            background-color: #7b2d8e;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            border: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        #customerTable tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        #customerTable tbody tr:nth-child(odd) {
+            background-color: #f8f9fa;
+        }
+
+        #customerTable tbody tr:nth-child(even) {
+            background-color: #ffffff;
+        }
+
+        #customerTable tbody tr:hover {
+            background-color: #e9d5f0;
+            transform: scale(1.01);
+            box-shadow: 0 2px 5px rgba(123, 45, 142, 0.2);
+        }
+
+        #customerTable tbody td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #333;
+            text-align: center;
+        }
+
+        /* DataTables Controls Styling */
+        .dataTables_wrapper .dataTables_length select,
+        .dataTables_wrapper .dataTables_filter input {
+            border: 2px solid #7b2d8e;
+            border-radius: 5px;
+            padding: 5px 10px;
+            color: #333;
+        }
+
+        .dataTables_wrapper .dataTables_length select:focus,
+        .dataTables_wrapper .dataTables_filter input:focus {
+            outline: none;
+            border-color: #9b4db8;
+            box-shadow: 0 0 5px rgba(123, 45, 142, 0.3);
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background: linear-gradient(to bottom, #7b2d8e 0%, #6b1f7e 100%);
+            border-color: #7b2d8e;
+            color: white !important;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+            background: linear-gradient(to bottom, #9b4db8 0%, #7b2d8e 100%);
+            border-color: #7b2d8e;
+            color: white !important;
+        }
+
+        .dataTables_wrapper .dataTables_info {
+            color: #7b2d8e;
+            font-weight: 500;
+        }
+
+        .dataTables_wrapper {
+            width: 100%;
+        }
+
+        /* Page Header */
+        h1 {
+            color: #7b2d8e;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #7b2d8e;
+        }
+
+        /* Custom Search Bar */
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-bottom: 20px; /* Space before the table */
+        }
+
+        #customSearch {
+            border: 2px solid #7b2d8e;
+            border-radius: 8px;
+            padding: 8px 12px;
+            transition: 0.3s;
+            width: 250px;
+        }
+
+        #customSearch:focus {
+            outline: none;
+            border-color: #9b4db8;
+            box-shadow: 0 0 5px rgba(123, 45, 142, 0.3);
+        }
+
+        .search-icon {
+            color: #7b2d8e;
+            font-size: 18px;
+        }
+
+        /* Empty state styling */
+        .empty-message {
+            padding: 40px 20px;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+        }
+    </style>
+{% endblock %}
+
+{% block main_content %}
+    <h1>Customers</h1>
+
+    <div class="search-container">
+        <i class="fas fa-search search-icon"></i>
+        <input
+            type="text"
+            id="customSearch"
+            placeholder="Search customers..."
+        >
+    </div>
+
+    <table id="customerTable" class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if customers is not empty %}
+                {% for customer in customers %}
+                    <tr>
+                        <td>{{ customer.id }}</td>
+                        <td>{{ customer.name }}</td>
+                        <td>{{ customer.email }}</td>
+                        <td>
+                            {{ customer.phone is defined and customer.phone ? customer.phone : '—' }}
+                        </td>
+                        <td>
+                            {{ customer.address is defined and customer.address ? customer.address : '—' }}
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        No customers found.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            var table = $('#customerTable').DataTable({
+                order: [[0, 'desc']],
+                pageLength: 25,
+                dom: 'lrtip', // hides default search bar
+                language: {
+                    lengthMenu: "Show _MENU_ customers per page",
+                    info: "Showing _START_ to _END_ of _TOTAL_ customers",
+                    infoEmpty: "No customers available",
+                    infoFiltered: "(filtered from _MAX_ total customers)"
+                }
+            });
+
+            // 🔎 Custom search bar functionality
+            $('#customSearch').on('keyup', function() {
+                table.search(this.value).draw();
+            });
+        });
+    </script>
+{% endblock %}

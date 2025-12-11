@@ -1,0 +1,238 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Orders{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <style>
+        /* Custom DataTable Styling with Purple Theme */
+        #orderTable {
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: 100% !important;
+        }
+
+        #orderTable thead th {
+            background-color: #7b2d8e;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            border: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        #orderTable tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        #orderTable tbody tr:nth-child(odd) {
+            background-color: #f8f9fa;
+        }
+
+        #orderTable tbody tr:nth-child(even) {
+            background-color: #ffffff;
+        }
+
+        #orderTable tbody tr:hover {
+            background-color: #e9d5f0;
+            transform: scale(1.01);
+            box-shadow: 0 2px 5px rgba(123, 45, 142, 0.2);
+        }
+
+        #orderTable tbody td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #333;
+        }
+
+        /* DataTables Controls Styling */
+        .dataTables_wrapper .dataTables_length select,
+        .dataTables_wrapper .dataTables_filter input {
+            border: 2px solid #7b2d8e;
+            border-radius: 5px;
+            padding: 5px 10px;
+            color: #333;
+        }
+
+        .dataTables_wrapper .dataTables_length select:focus,
+        .dataTables_wrapper .dataTables_filter input:focus {
+            outline: none;
+            border-color: #9b4db8;
+            box-shadow: 0 0 5px rgba(123, 45, 142, 0.3);
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background: linear-gradient(to bottom, #7b2d8e 0%, #6b1f7e 100%);
+            border-color: #7b2d8e;
+            color: white !important;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+            background: linear-gradient(to bottom, #9b4db8 0%, #7b2d8e 100%);
+            border-color: #7b2d8e;
+            color: white !important;
+        }
+
+        .dataTables_wrapper .dataTables_info {
+            color: #7b2d8e;
+            font-weight: 500;
+        }
+
+        /* Page Header */
+        h1 {
+            color: #7b2d8e;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #7b2d8e;
+        }
+
+        /* Empty state styling */
+        .empty-message {
+            padding: 40px 20px;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Status badges */
+        .badge {
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-pending {
+            background-color: #ffcc00;
+            color: #333;
+        }
+        .badge-completed {
+            background-color: #28a745;
+            color: #fff;
+        }
+        .badge-cancelled {
+            background-color: #dc3545;
+            color: #fff;
+        }
+
+        /* Search Bar */
+        .search-container {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 8px;
+        }
+
+        .search-container i {
+            color: #7b2d8e;
+            position: relative;
+            left: 28px;
+        }
+
+        #customSearch {
+            border: 2px solid #7b2d8e;
+            border-radius: 6px;
+            padding: 6px 12px 6px 35px;
+            font-size: 14px;
+            width: 250px;
+            transition: 0.3s;
+        }
+
+        #customSearch:focus {
+            outline: none;
+            box-shadow: 0 0 8px rgba(123, 45, 142, 0.3);
+        }
+    </style>
+{% endblock %}
+
+{% block main_content %}
+    <h1>Orders</h1>
+
+    <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="customSearch" placeholder="Search orders...">
+    </div>
+
+    <table id="orderTable" class="table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Order Date</th>
+                <th>Products</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if orders is not empty %}
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.orderDate ? order.orderDate|date('Y-m-d H:i') : '—' }}</td>
+                        <td>
+                            {% for orderProduct in order.orderProducts %}
+                                {{ orderProduct.product.name }} (x{{ orderProduct.quantity }})<br>
+                            {% else %}
+                                <em>No products</em>
+                            {% endfor %}
+                        </td>
+                        <td>{{ order.calculateTotalAmount()|number_format(2, '.', ',') }}</td>
+                        <td>
+                            {% if order.status == 'Pending' %}
+                                <span class="badge badge-pending">Pending</span>
+                            {% elseif order.status == 'Completed' %}
+                                <span class="badge badge-completed">Completed</span>
+                            {% elseif order.status == 'Cancelled' %}
+                                <span class="badge badge-cancelled">Cancelled</span>
+                            {% else %}
+                                <span class="badge">{{ order.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ path('app_order_show', {'id': order.id}) }}" class="btn btn-sm btn-info">View</a>
+                            <a href="{{ path('app_order_edit', {'id': order.id}) }}" class="btn btn-sm btn-warning">Edit</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6" class="empty-message">No orders found.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            const table = $('#orderTable').DataTable({
+                order: [[0, 'desc']],
+                pageLength: 10,
+                dom: 'lrtip', // hide default search box
+                language: {
+                    lengthMenu: "Show _MENU_ orders per page",
+                    info: "Showing _START_ to _END_ of _TOTAL_ orders",
+                    infoEmpty: "No orders available",
+                    infoFiltered: "(filtered from _MAX_ total orders)"
+                }
+            });
+
+            // Custom search functionality
+            $('#customSearch').on('keyup', function() {
+                table.search(this.value).draw();
+            });
+        });
+    </script>
+{% endblock %}

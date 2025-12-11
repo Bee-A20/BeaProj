@@ -1,0 +1,11 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Create New Customer{% endblock %}
+
+{% block main_content %}
+    <h1>Create new Customer</h1>
+
+    {{ include('customer/_form.html.twig') }}
+
+    <a href="{{ path('app_customer_index') }}" class="btn btn-secondary">Back to list</a>
+{% endblock %}

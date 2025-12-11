@@ -1,0 +1,198 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Product Details{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .product-detail-container {
+            padding: 2.5rem 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #7b2cbf;
+            margin: 0 0 0.5rem 0;
+        }
+
+
+        .detail-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-card-header {
+            background: linear-gradient(135deg, #7b2cbf 0%, #9d4edd 100%);
+            padding: 1.25rem 1.5rem;
+            color: white;
+        }
+
+        .detail-card-header h2 {
+            margin: 0;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .detail-table tr {
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .detail-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .detail-table th {
+            text-align: left;
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+            color: #6b7280;
+            background-color: #f9fafb;
+            width: 30%;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .detail-table td {
+            padding: 1.25rem 1.5rem;
+            color: #1f2937;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .detail-table tr:hover {
+            background-color: #faf5ff;
+        }
+
+        .price-value {
+            color: #7b2cbf;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background-color: #f3f4f6;
+            color: #4b5563;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e5e7eb;
+            color: #1f2937;
+            border-color: #d1d5db;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #7b2cbf 0%, #9d4edd 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(123, 44, 191, 0.2);
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(123, 44, 191, 0.35);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #ef4444;
+            color: white;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+            color: white;
+        }
+
+        .delete-form {
+            display: inline;
+        }
+
+        .delete-form button {
+            background: none;
+            border: none;
+            padding: 0;
+            font: inherit;
+            cursor: pointer;
+        }
+    </style>
+{% endblock %}
+
+{% block main_content %}
+    <div class="product-detail-container">
+        <div class="header-section">
+            <h1 class="page-title">Product Details</h1>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-card-header">
+                <h2>Product Information</h2>
+            </div>
+            <table class="detail-table">
+                <tr>
+                    <th>Product Name</th>
+                    <td>{{ product.name }}</td>
+                </tr>
+                <tr>
+                    <th>Price</th>
+                    <td><span class="price-value">₱{{ product.price|number_format(2) }}</span></td>
+                </tr>
+                <tr>
+                    <th>Description</th>
+                    <td>{{ product.description|default('No description available') }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ path('app_product_index') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </a>
+            <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn btn-warning">
+                <i class="fas fa-edit"></i> Edit Product
+            </a>
+            <div class="delete-form">
+                {{ include('product/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

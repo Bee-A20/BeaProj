@@ -1,0 +1,28 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block main_content %}
+<div class="dashboard-header" style="background:#9c4dcc; color:white; padding:2rem; border-radius:12px; margin-bottom:2rem;">
+    <h1>Dashboard Overview</h1>
+    <p>Monitor your store's key metrics and performance at a glance</p>
+</div>
+
+<div class="dashboard-stats" style="display:flex; gap:2rem;">
+    <div style="flex:1; background:white; padding:1.5rem; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1); text-align:center;">
+        <i class="fas fa-box fa-2x" style="color:#6a1b9a;"></i>
+        <h2>{{ totalProducts }}</h2>
+        <p>Products</p>
+    </div>
+    <div style="flex:1; background:white; padding:1.5rem; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1); text-align:center;">
+        <i class="fas fa-shopping-cart fa-2x" style="color:#6a1b9a;"></i>
+        <h2>{{ pendingOrders }}</h2>
+        <p>Orders</p>
+    </div>
+    <div style="flex:1; background:white; padding:1.5rem; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1); text-align:center;">
+        <i class="fas fa-users fa-2x" style="color:#6a1b9a;"></i>
+        <h2>{{ totalUsers }}</h2>
+        <p>Customers</p>
+    </div>
+</div>
+{% endblock %}

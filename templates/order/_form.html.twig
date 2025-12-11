@@ -1,0 +1,48 @@
+{{ form_start(form) }}
+
+<div class="mb-3">{{ form_row(form.orderDate) }}</div>
+<div class="mb-3">{{ form_row(form.status) }}</div>
+<div class="mb-3">{{ form_row(form.customer) }}</div>
+
+<h3>Products</h3>
+<div id="order-products" data-prototype="{{ form_widget(form.orderProducts.vars.prototype)|e('html_attr') }}">
+    {% for orderProductForm in form.orderProducts %}
+        <div class="border p-3 mb-2 rounded order-product-row">
+            {{ form_row(orderProductForm.product) }}
+            {{ form_row(orderProductForm.quantity) }}
+            <button type="button" class="btn btn-danger remove-product">Remove</button>
+        </div>
+    {% endfor %}
+</div>
+<button type="button" id="add-product" class="btn btn-secondary mb-3">Add Product</button>
+
+<div class="mb-3">{{ form_row(form.totalAmount) }}</div>
+
+<button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+
+{{ form_end(form) }}
+
+{% block javascripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    let container = document.getElementById('order-products');
+    let prototype = container.dataset.prototype;
+    let index = container.querySelectorAll('.order-product-row').length;
+
+    document.getElementById('add-product').addEventListener('click', function () {
+        let newForm = prototype.replace(/__name__/g, index);
+        let div = document.createElement('div');
+        div.classList.add('border', 'p-3', 'mb-2', 'rounded', 'order-product-row');
+        div.innerHTML = newForm + '<button type="button" class="btn btn-danger remove-product">Remove</button>';
+        container.appendChild(div);
+        index++;
+    });
+
+    container.addEventListener('click', function(e) {
+        if (e.target.classList.contains('remove-product')) {
+            e.target.closest('.order-product-row').remove();
+        }
+    });
+});
+</script>
+{% endblock %}
